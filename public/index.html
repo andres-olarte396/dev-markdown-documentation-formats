@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documento APA 7</title>
+  
+  <!-- Estilos APA -->
+  <link rel="stylesheet" href="apa.css">
+  
+  <!-- Marked.js para parsear Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <style>
+    /* Estilos adicionales para la interfaz de desarrollo */
+    .dev-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    
+    .dev-controls button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    
+    .dev-controls button:hover {
+      background: #0056b3;
+    }
+    
+    .dev-controls button.secondary {
+      background: #6c757d;
+    }
+    
+    .dev-controls button.secondary:hover {
+      background: #545b62;
+    }
+    
+    .dev-controls button.export-word {
+      background: #28a745;
+    }
+    
+    .dev-controls button.export-word:hover {
+      background: #218838;
+    }
+    
+    .dev-controls h4 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: #333;
+    }
+    
+    @media print {
+      .dev-controls {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Contenedor principal del documento -->
+  <div id="document-container"></div>
+  
+  <!-- Controles de desarrollo (ocultos en impresión) -->
+  <div class="dev-controls no-print">
+    <h4>🎓 Controles de Formato</h4>
+    
+    <!-- Selector de estilo académico -->
+    <div style="margin-bottom: 10px;">
+      <label for="style-selector" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">
+        📐 Estilo de Citación:
+      </label>
+      <select id="style-selector" onchange="changeStyle()" style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px;">
+        <option value="apa" selected>APA 7 (American Psychological Association)</option>
+        <option value="ieee">IEEE (Institute of Electrical and Electronics Engineers)</option>
+        <option value="vancouver">Vancouver (Biomedicina)</option>
+        <option value="mla">MLA (Modern Language Association)</option>
+        <option value="chicago">Chicago (Humanidades)</option>
+        <option value="harvard">Harvard (Ciencias)</option>
+        <option value="ama">AMA (American Medical Association)</option>
+      </select>
+    </div>
+    
+    <button onclick="loadMarkdownFile()">📂 Cargar Markdown</button>
+    <button onclick="printDocument()">🖨️ Imprimir / PDF</button>
+    <button onclick="exportToWord()" style="background: #28a745;">📝 Exportar a Word</button>
+    <button onclick="showStats()" class="secondary">📊 Estadísticas</button>
+    <button onclick="validateDocument()" class="secondary">✅ Validar Formato</button>
+  </div>
+  
+  <!-- Scripts del procesador APA -->
+  <script type="module">
+    import { 
+      processApaDocument, 
+      extractMetadata,
+      applyApaHeadings,
+      formatReferences 
+    } from './apa.processor.js';
+    
+    import { 
+      prepareForPrint,
+      openPrintDialog,
+      showDocumentStats,
+      validateApaCompliance 
+    } from './apa.print.js';
+    
+    // Hacer funciones disponibles globalmente
+    window.apaProcessor = {
+      processApaDocument,
+      extractMetadata,
+      applyApaHeadings,
+      formatReferences
+    };
+    
+    window.apaPrint = {
+      prepareForPrint,
+      openPrintDialog,
+      showDocumentStats,
+      validateApaCompliance
+    };
+    
+    // Cargar documento de ejemplo al iniciar
+    window.addEventListener('DOMContentLoaded', () => {
+      // Inicializar estilo por defecto
+      window.currentStyle = 'apa';
+      loadDefaultDocument();
+    });
+  </script>
+  
+  <script>
+    /**
+     * Cambia el estilo de citación académica y recarga el documento
+     */
+    function changeStyle() {
+      const selector = document.getElementById('style-selector');
+      const newStyle = selector.value;
+      window.currentStyle = newStyle;
+      
+      // Cambiar el CSS dinámicamente
+      const existingStyleLink = document.querySelector('link[rel="stylesheet"][href$=".css"]');
+      if (existingStyleLink) {
+        existingStyleLink.href = `${newStyle}.css`;
+      }
+      
+      // Si hay un documento cargado, re-renderizarlo con el nuevo estilo
+      if (window.currentMarkdown) {
+        renderMarkdown(window.currentMarkdown);
+      }
+      
+      console.log(`✅ Estilo cambiado a: ${newStyle.toUpperCase()}`);
+    }
+    
+    /**
+     * Carga un archivo Markdown desde el sistema de archivos
+     */
+    async function loadMarkdownFile() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.md,.markdown';
+      
+      input.onchange = async (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const text = await file.text();
+          renderMarkdown(text);
+        }
+      };
+      
+      input.click();
+    }
+    
+    /**
+     * Renderiza Markdown a HTML con formato APA
+     */
+    function renderMarkdown(markdown) {
+      // Guardar markdown actual para exportación
+      window.currentMarkdown = markdown;
+      
+      // Extraer metadatos del frontmatter
+      const metadata = window.apaProcessor.extractMetadata(markdown);
+      
+      // Remover frontmatter del markdown
+      const cleanMarkdown = markdown.replace(/^---\n[\s\S]*?\n---\n/, '');
+      
+      // Convertir Markdown a HTML usando marked
+      let html = marked.parse(cleanMarkdown);
+      
+      // Procesar con APA
+      html = window.apaProcessor.processApaDocument(html, {
+        metadata: metadata.title ? metadata : null,
+        abstract: metadata.abstract ? {
+          text: metadata.abstract,
+          keywords: metadata.keywords ? metadata.keywords.split(',').map(k => k.trim()) : []
+        } : null
+      });
+      
+      // Insertar en el documento
+      document.getElementById('document-container').innerHTML = html;
+      
+      // Configurar running head si existe
+      if (metadata.runningHead) {
+        const container = document.getElementById('document-container');
+        container.setAttribute('data-running-head', metadata.runningHead);
+      }
+      
+      console.log('✅ Documento cargado y procesado con formato APA');
+    }
+    
+    /**
+     * Carga un documento de ejemplo por defecto
+     */
+    async function loadDefaultDocument() {
+      try {
+        const response = await fetch('./ejemplo.md');
+        if (response.ok) {
+          const markdown = await response.text();
+          renderMarkdown(markdown);
+        } else {
+          showPlaceholder();
+        }
+      } catch (error) {
+        showPlaceholder();
+      }
+    }
+    
+    /**
+     * Muestra un placeholder cuando no hay documento
+     */
+    function showPlaceholder() {
+      document.getElementById('document-container').innerHTML = `
+        <div style="text-align: center; padding: 3rem; color: #666;">
+          <h1>📄 Visualizador de Documentos APA 7</h1>
+          <p>Haz clic en "Cargar Markdown" para comenzar</p>
+          <p style="font-size: 0.9em; margin-top: 2rem;">
+            O coloca tu archivo <code>ejemplo.md</code> en la carpeta <code>/ejemplos</code>
+          </p>
+        </div>
+      `;
+    }
+    
+    /**
+     * Abre el diálogo de impresión
+     */
+    function printDocument() {
+      window.apaPrint.openPrintDialog();
+    }
+    
+    /**
+     * Muestra estadísticas del documento
+     */
+    function showStats() {
+      const stats = window.apaPrint.showDocumentStats();
+      
+      alert(`📊 Estadísticas del Documento\n\n` +
+            `Palabras: ${stats.words}\n` +
+            `Párrafos: ${stats.paragraphs}\n` +
+            `Páginas estimadas: ${stats.estimatedPages}\n` +
+            `Referencias: ${stats.references}\n` +
+            `Caracteres (con espacios): ${stats.characters}\n` +
+            `Caracteres (sin espacios): ${stats.charactersNoSpaces}`);
+    }
+    
+    /**
+     * Valida el cumplimiento APA del documento
+     */
+    function validateDocument() {
+      const isValid = window.apaPrint.validateApaCompliance();
+      
+      if (isValid) {
+        alert('✅ El documento cumple con los requisitos básicos de APA 7');
+      } else {
+        alert('⚠️ Se encontraron problemas. Revisa la consola para más detalles.');
+      }
+    }
+    
+    /**
+     * Exporta el documento actual a formato Word (.docx)
+     */
+    async function exportToWord() {
+      // Obtener el markdown actual
+      const currentMarkdown = window.currentMarkdown;
+      
+      if (!currentMarkdown) {
+        alert('⚠️ No hay documento cargado para exportar');
+        return;
+      }
+      
+      try {
+        // Obtener estilo seleccionado
+        const style = window.currentStyle || 'apa';
+        
+        // Enviar solicitud al servidor para generar Word
+        const response = await fetch('/api/export-word', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            markdown: currentMarkdown,
+            filename: 'documento-apa.md',
+            style: style
+          })
+        });
+        
+        if (!response.ok) {
+          throw new Error('Error al generar documento Word');
+        }
+        
+        // Descargar el archivo
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `documento-${style}.docx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        console.log(`✅ Documento Word exportado correctamente (${style.toUpperCase()})`);
+      } catch (error) {
+        console.error('Error al exportar a Word:', error);
+        alert('❌ Error al exportar a Word. Verifica que el servidor esté ejecutándose.');
+      }
+    }
+  </script>
+</body>
+</html>

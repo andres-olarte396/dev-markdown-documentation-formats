@@ -1,0 +1,585 @@
+/**
+ * Estilos CSS para formato Vancouver
+ * Sistema de referencias biomédicas para publicaciones médicas
+ */
+
+/* ===========================
+   CONFIGURACIÓN DE PÁGINA
+   =========================== */
+
+@page {
+  size: Letter;
+  margin: 1in;
+}
+
+body {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12pt;
+  line-height: 2.0; /* Doble espacio */
+  text-align: left;
+  color: #000;
+  max-width: 6.5in; /* 8.5in - 2in de márgenes */
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ===========================
+   TÍTULO Y METADATOS
+   =========================== */
+
+.title {
+  font-size: 14pt;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 12pt;
+  text-transform: none;
+  line-height: 1.5;
+}
+
+.author-info {
+  text-align: center;
+  margin-bottom: 6pt;
+  line-height: 1.5;
+}
+
+.author-info .authors {
+  font-size: 12pt;
+  font-weight: normal;
+  margin-bottom: 6pt;
+}
+
+.author-info .affiliation {
+  font-size: 10pt;
+  font-style: italic;
+  margin-bottom: 12pt;
+}
+
+.author-info .email {
+  font-size: 10pt;
+  margin-top: 6pt;
+}
+
+/* Correspondencia */
+.correspondence {
+  font-size: 10pt;
+  font-style: italic;
+  text-align: left;
+  margin-top: 12pt;
+  margin-bottom: 12pt;
+}
+
+/* ===========================
+   ABSTRACT Y KEYWORDS
+   =========================== */
+
+.abstract {
+  margin-top: 12pt;
+  margin-bottom: 18pt;
+}
+
+.abstract-title {
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 6pt;
+}
+
+.abstract-content {
+  font-size: 11pt;
+  line-height: 1.5;
+  text-align: justify;
+  margin-left: 0.5in;
+  margin-right: 0.5in;
+}
+
+/* Abstract estructurado */
+.abstract-structured {
+  margin-top: 6pt;
+}
+
+.abstract-section {
+  margin-bottom: 6pt;
+}
+
+.abstract-section-title {
+  font-weight: bold;
+  display: inline;
+}
+
+.abstract-section-title::after {
+  content: ': ';
+}
+
+/* Keywords */
+.keywords {
+  font-size: 11pt;
+  margin-top: 12pt;
+  margin-left: 0.5in;
+  margin-right: 0.5in;
+  line-height: 1.5;
+}
+
+.keywords-label {
+  font-weight: bold;
+}
+
+.keywords-label::after {
+  content: ': ';
+}
+
+/* ===========================
+   ENCABEZADOS
+   =========================== */
+
+/* H1 - Secciones principales (mayúsculas, centrado) */
+h1 {
+  font-size: 14pt;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  margin-top: 24pt;
+  margin-bottom: 12pt;
+  page-break-after: avoid;
+}
+
+/* H2 - Subsecciones (negrita, izquierda) */
+h2 {
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: left;
+  text-transform: none;
+  margin-top: 18pt;
+  margin-bottom: 6pt;
+  page-break-after: avoid;
+}
+
+/* H3 - Sub-subsecciones (negrita cursiva) */
+h3 {
+  font-size: 12pt;
+  font-weight: bold;
+  font-style: italic;
+  text-align: left;
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+  page-break-after: avoid;
+}
+
+/* H4 - Encabezado menor (cursiva) */
+h4 {
+  font-size: 12pt;
+  font-weight: normal;
+  font-style: italic;
+  text-align: left;
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+  page-break-after: avoid;
+}
+
+/* ===========================
+   PÁRRAFOS Y TEXTO
+   =========================== */
+
+p {
+  margin-top: 0;
+  margin-bottom: 0;
+  text-indent: 0.5in; /* Primera línea indentada */
+  text-align: left;
+}
+
+/* Primer párrafo después de encabezado sin indent */
+h1 + p,
+h2 + p,
+h3 + p,
+h4 + p,
+.abstract-content p:first-child {
+  text-indent: 0;
+}
+
+/* ===========================
+   CITAS EN EL TEXTO
+   =========================== */
+
+/* Citas numeradas entre paréntesis: (1), (2,3), (1-5) */
+cite,
+.citation {
+  font-style: normal;
+  font-weight: normal;
+}
+
+/* Opción de superíndice (comentada por defecto) */
+/*
+cite,
+.citation {
+  vertical-align: super;
+  font-size: 0.8em;
+}
+*/
+
+/* ===========================
+   REFERENCIAS
+   =========================== */
+
+.references {
+  margin-top: 24pt;
+}
+
+.references-title {
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: 12pt;
+}
+
+.reference-list {
+  list-style-type: decimal;
+  padding-left: 0.5in;
+  margin: 0;
+}
+
+.reference-list li {
+  font-size: 12pt;
+  line-height: 2.0;
+  text-align: left;
+  margin-bottom: 0;
+  padding-left: 0.25in;
+}
+
+/* Nombres de revistas abreviados */
+.journal-abbrev {
+  font-style: normal;
+}
+
+/* ===========================
+   TABLAS
+   =========================== */
+
+.table-wrapper {
+  margin: 18pt 0;
+  page-break-inside: avoid;
+}
+
+.table-caption {
+  font-size: 11pt;
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: 6pt;
+  caption-side: top;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+  line-height: 1.2;
+  margin: 0 auto;
+}
+
+table caption {
+  font-size: 11pt;
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: 6pt;
+  caption-side: top;
+}
+
+/* Solo bordes horizontales (superior e inferior) */
+table {
+  border-top: 1.5pt solid #000;
+  border-bottom: 1.5pt solid #000;
+}
+
+thead {
+  border-bottom: 1pt solid #000;
+}
+
+th {
+  font-weight: bold;
+  text-align: left;
+  padding: 6pt 8pt;
+  border: none;
+}
+
+td {
+  text-align: left;
+  padding: 6pt 8pt;
+  border: none;
+}
+
+.table-note {
+  font-size: 9pt;
+  font-style: italic;
+  margin-top: 6pt;
+  text-align: left;
+}
+
+/* ===========================
+   FIGURAS
+   =========================== */
+
+.figure-wrapper {
+  margin: 18pt 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.figure-caption {
+  font-size: 11pt;
+  font-weight: bold;
+  text-align: left;
+  margin-top: 6pt;
+}
+
+figure {
+  margin: 18pt 0;
+  text-align: center;
+}
+
+figcaption {
+  font-size: 11pt;
+  font-weight: bold;
+  text-align: left;
+  margin-top: 6pt;
+}
+
+/* ===========================
+   LISTAS
+   =========================== */
+
+ul, ol {
+  margin: 12pt 0;
+  padding-left: 0.5in;
+}
+
+ul li, ol li {
+  margin-bottom: 6pt;
+  line-height: 1.5;
+}
+
+ul {
+  list-style-type: disc;
+}
+
+ol {
+  list-style-type: decimal;
+}
+
+/* ===========================
+   ABREVIATURAS
+   =========================== */
+
+.abbreviations {
+  margin-top: 18pt;
+  margin-bottom: 18pt;
+}
+
+.abbreviations-title {
+  font-size: 12pt;
+  font-weight: bold;
+  margin-bottom: 12pt;
+}
+
+.abbreviation-list {
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+.abbreviation-term {
+  font-weight: bold;
+}
+
+/* ===========================
+   CONFLICTO DE INTERÉS
+   =========================== */
+
+.conflict-of-interest {
+  margin-top: 18pt;
+  margin-bottom: 18pt;
+}
+
+.conflict-title {
+  font-size: 12pt;
+  font-weight: bold;
+  margin-bottom: 6pt;
+}
+
+.conflict-content {
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+/* ===========================
+   AGRADECIMIENTOS
+   =========================== */
+
+.acknowledgments {
+  margin-top: 18pt;
+  margin-bottom: 18pt;
+}
+
+.acknowledgments-title {
+  font-size: 12pt;
+  font-weight: bold;
+  margin-bottom: 6pt;
+}
+
+.acknowledgments-content {
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+/* ===========================
+   NOTAS AL PIE
+   =========================== */
+
+.footnotes {
+  margin-top: 24pt;
+  padding-top: 12pt;
+  border-top: 1pt solid #000;
+  font-size: 10pt;
+  line-height: 1.5;
+}
+
+.footnote {
+  margin-bottom: 6pt;
+}
+
+.footnote-marker {
+  vertical-align: super;
+  font-size: 0.8em;
+}
+
+/* ===========================
+   ELEMENTOS ESPECIALES
+   =========================== */
+
+/* Énfasis */
+em, i {
+  font-style: italic;
+}
+
+strong, b {
+  font-weight: bold;
+}
+
+/* Código */
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 11pt;
+  background-color: #f5f5f5;
+  padding: 2px 4px;
+}
+
+pre {
+  font-family: 'Courier New', monospace;
+  font-size: 10pt;
+  background-color: #f5f5f5;
+  padding: 12pt;
+  margin: 12pt 0;
+  border: 1pt solid #ccc;
+  overflow-x: auto;
+  line-height: 1.4;
+}
+
+/* Enlaces */
+a {
+  color: #000;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #000;
+}
+
+/* ===========================
+   SALTOS DE PÁGINA
+   =========================== */
+
+.page-break {
+  page-break-after: always;
+  break-after: page;
+}
+
+/* Evitar saltos dentro de elementos */
+h1, h2, h3, h4,
+.table-wrapper,
+.figure-wrapper,
+.abstract {
+  page-break-inside: avoid;
+}
+
+/* ===========================
+   IMPRESIÓN
+   =========================== */
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Asegurar doble espacio en impresión */
+  p {
+    line-height: 2.0;
+  }
+  
+  /* Evitar huérfanas y viudas */
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  
+  /* Forzar saltos de página */
+  .page-break {
+    page-break-after: always;
+  }
+}
+
+/* ===========================
+   UTILIDADES
+   =========================== */
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+/* Espaciado adicional */
+.spacing-small {
+  margin-bottom: 6pt;
+}
+
+.spacing-medium {
+  margin-bottom: 12pt;
+}
+
+.spacing-large {
+  margin-bottom: 24pt;
+}
