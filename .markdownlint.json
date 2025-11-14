@@ -1,0 +1,10 @@
+{
+  "default": true,
+  "MD025": false,
+  "MD026": {
+    "punctuation": ".,;:!"
+  },
+  "MD034": false,
+  "MD033": false,
+  "MD013": false
+}

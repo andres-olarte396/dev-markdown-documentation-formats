@@ -1,0 +1,47 @@
+{
+  "name": "apa-markdown-to-pdf",
+  "version": "1.0.0",
+  "description": "Sistema para generar documentos PDF con formato APA 7 desde archivos Markdown",
+  "main": "src/build.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run serve",
+    "serve": "node src/server.js",
+    "serve:static": "npx http-server public -p 8080 -o",
+    "build": "node src/build.js",
+    "build:example": "node src/build.js ejemplos/ejemplo.md",
+    "build:word": "node src/build-word.js",
+    "build:word:example": "node src/build-word.js ejemplos/ejemplo.md",
+    "validate": "node src/validate.js",
+    "stats": "node src/stats.js",
+    "lint:md": "markdownlint ejemplos/**/*.md --config .markdownlint.json",
+    "format:md": "prettier --write ejemplos/**/*.md"
+  },
+  "keywords": [
+    "apa",
+    "markdown",
+    "pdf",
+    "academic",
+    "documentation",
+    "apa7",
+    "academic-writing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "markdownlint-cli": "^0.37.0",
+    "prettier": "^3.1.0"
+  },
+  "dependencies": {
+    "docx": "^9.5.1",
+    "express": "^4.21.2",
+    "js-yaml": "^4.1.0",
+    "marked": "^11.0.0",
+    "puppeteer": "^21.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
