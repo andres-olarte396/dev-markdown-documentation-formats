@@ -14,7 +14,7 @@ El sistema actual genera portadas APA estándar desde metadatos YAML, pero docum
 
 ## 🔧 Solución Propuesta: Sistema Híbrido
 
-### Opción 1: Portada Manual en Markdown + Metadatos Mínimos
+### Opción 1. Portada Manual en Markdown + Metadatos Mínimos
 
 **Ventaja:** Control total del diseño  
 **Desventaja:** Requiere más trabajo manual
@@ -320,7 +320,7 @@ export function createThesisTitlePage(metadata) {
 
 ## 🎨 Plantillas Predefinidas
 
-### Plantilla 1: Tesis de Maestría/Doctorado
+### Plantilla 1. Tesis de Maestría/Doctorado
 
 ```markdown
 ---
@@ -404,7 +404,7 @@ keywords: palabra1, palabra2
 
 ## ✅ Plan de Implementación
 
-### Fase 1: Soporte Inmediato (Manual)
+### Fase 1. Soporte Inmediato (Manual)
 - ✅ Usar portada manual en Markdown
 - ✅ Usar `---` para saltos de página
 - ✅ CSS básico ya está implementado

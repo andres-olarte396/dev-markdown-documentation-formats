@@ -100,7 +100,7 @@ export default {
     },
     fontSizes: {
       body: "12pt",
-      h1: "12pt",
+      h1. "12pt",
       h2: "12pt",
       h3: "12pt",
       h4: "12pt",

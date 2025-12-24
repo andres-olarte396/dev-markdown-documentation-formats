@@ -79,7 +79,7 @@ export default {
   // Configuración de encabezados
   headings: {
     // Vancouver usa encabezados simples sin numeración automática
-    h1: {
+    h1. {
       fontSize: '14pt',
       fontWeight: 'bold',
       textAlign: 'center',

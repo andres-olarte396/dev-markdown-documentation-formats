@@ -214,7 +214,7 @@ if (line === '---') {
 
 ## 🐛 Bugs Corregidos
 
-### Bug 1: Script no se ejecutaba
+### Bug 1. Script no se ejecutaba
 
 **Problema:**
 ```javascript

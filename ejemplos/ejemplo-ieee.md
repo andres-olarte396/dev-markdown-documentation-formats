@@ -68,7 +68,7 @@ We evaluate three types of algorithms:
 The CNN architecture consists of:
 
 - Input layer: 25 features
-- Conv layer 1: 64 filters, 3×1 kernel
+- Conv layer 1. 64 filters, 3×1 kernel
 - Conv layer 2: 128 filters, 3×1 kernel
 - Fully connected: 256 neurons
 - Output layer: 10 classes (softmax)

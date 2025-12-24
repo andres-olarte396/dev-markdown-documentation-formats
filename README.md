@@ -170,7 +170,7 @@ keywords: palabra1, palabra2, palabra3
 ### Niveles de Encabezado APA
 
 ```markdown
-# Nivel 1: Centrado, Negrita
+# Nivel 1. Centrado, Negrita
 
 ## Nivel 2: Alineado Izquierda, Negrita
 

@@ -31,18 +31,18 @@
    ============================================ */
 
 body {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 10pt;
   line-height: 1.15;
   color: #000;
   background: #fff;
   text-align: justify;
-  
+
   /* Layout de dos columnas */
   column-count: 2;
   column-gap: 0.17in;
   column-fill: balance;
-  
+
   padding: 0.75in 0.625in 1in 0.625in;
 }
 
@@ -145,7 +145,7 @@ body {
   counter-reset: h2-counter h3-counter h4-counter;
 }
 
-/* Nivel 1: I. INTRODUCTION, II. RELATED WORK */
+/* Nivel 1. I. INTRODUCTION, II. RELATED WORK */
 h2 {
   font-size: 10pt;
   font-weight: bold;
@@ -194,7 +194,8 @@ h4::before {
 }
 
 /* Nivel 4 y superiores (sin numeración automática) */
-h5, h6 {
+h5,
+h6 {
   font-size: 10pt;
   font-weight: normal;
   font-style: italic;
@@ -226,12 +227,14 @@ p.drop-cap::first-letter {
    LISTAS
    ============================================ */
 
-ul, ol {
+ul,
+ol {
   margin: 6pt 0 6pt 0.25in;
   padding: 0;
 }
 
-ul li, ol li {
+ul li,
+ol li {
   margin-bottom: 2pt;
 }
 
@@ -244,7 +247,8 @@ ol {
 }
 
 /* Listas anidadas */
-ul ul, ol ol {
+ul ul,
+ol ol {
   margin: 2pt 0 2pt 0.15in;
 }
 
@@ -271,7 +275,7 @@ ul ul, ol ol {
 
 .references h2::before,
 #references h2::before {
-  content: none;  /* No numerar la sección de referencias */
+  content: none; /* No numerar la sección de referencias */
 }
 
 /* Lista de referencias */
@@ -393,7 +397,8 @@ tbody tr:last-child {
   border-bottom: none;
 }
 
-th, td {
+th,
+td {
   padding: 4pt;
   text-align: left;
   vertical-align: top;
@@ -436,7 +441,7 @@ th {
    ============================================ */
 
 code {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Courier New", Courier, monospace;
   font-size: 9pt;
   background-color: #f5f5f5;
   padding: 1pt 3pt;
@@ -444,7 +449,7 @@ code {
 }
 
 pre {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Courier New", Courier, monospace;
   font-size: 9pt;
   line-height: 1.2;
   background-color: #f5f5f5;
@@ -482,11 +487,13 @@ a:visited {
    ÉNFASIS Y FORMATO INLINE
    ============================================ */
 
-strong, b {
+strong,
+b {
   font-weight: bold;
 }
 
-em, i {
+em,
+i {
   font-style: italic;
 }
 
@@ -510,13 +517,13 @@ sup {
     font-size: 8pt;
     font-style: italic;
   }
-  
+
   @top-right {
     content: "";
     font-size: 8pt;
     font-style: italic;
   }
-  
+
   @bottom-center {
     content: counter(page);
     font-size: 8pt;
@@ -532,24 +539,29 @@ sup {
     column-count: 2;
     column-gap: 0.17in;
   }
-  
+
   /* Evitar saltos de columna no deseados */
-  h2, h3, h4, h5, h6 {
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     page-break-after: avoid;
     break-after: avoid-column;
   }
-  
-  figure, table {
+
+  figure,
+  table {
     page-break-inside: avoid;
     break-inside: avoid;
   }
-  
+
   /* Huérfanas y viudas */
   p {
     orphans: 3;
     widows: 3;
   }
-  
+
   /* Ocultar elementos no imprimibles */
   .no-print {
     display: none !important;

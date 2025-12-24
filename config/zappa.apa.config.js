@@ -28,7 +28,7 @@ export default {
     },
     fontSizes: {
       body: "12pt",
-      h1: "12pt",
+      h1. "12pt",
       h2: "12pt",
       h3: "12pt",
       h4: "12pt",
@@ -51,7 +51,7 @@ export default {
   headings: {
     enableApaLevels: true,
     levels: {
-      1: { align: "center", bold: true, italic: false },
+      1. { align: "center", bold: true, italic: false },
       2: { align: "left", bold: true, italic: false },
       3: { align: "left", bold: true, italic: true },
       4: { align: "left", bold: true, italic: false, indent: "1.27cm" },

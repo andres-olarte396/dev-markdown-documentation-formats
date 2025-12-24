@@ -99,7 +99,7 @@ export function processThesisSections(html) {
 export function applyApaHeadings(html) {
   let processed = html;
   
-  // Nivel 1: Centrado, Negrita
+  // Nivel 1. Centrado, Negrita
   processed = processed.replace(/<h1>/g, '<h1 class="apa-level-1">');
   
   // Nivel 2: Alineado izquierda, Negrita

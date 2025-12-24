@@ -336,7 +336,7 @@ Ambos formatos garantizan:
 
 ## 🚀 Casos de Uso
 
-### Escenario 1: Borrador → Revisión → Final
+### Escenario 1. Borrador → Revisión → Final
 
 1. **Escribir**: Markdown (`.md`)
 2. **Revisar**: Word (`.docx`) - editable

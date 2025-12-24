@@ -73,7 +73,7 @@ export default {
    * Encabezados
    */
   headings: {
-    h1: {
+    h1. {
       fontSize: '24pt',
       fontWeight: 'normal',
       textAlign: 'center',

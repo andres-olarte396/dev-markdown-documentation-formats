@@ -37,7 +37,7 @@
 - ✅ Sangría: 1.27 cm en primera línea
 
 ### Niveles de Encabezado (5 niveles)
-- ✅ Nivel 1: Centrado, Negrita
+- ✅ Nivel 1. Centrado, Negrita
 - ✅ Nivel 2: Izquierda, Negrita
 - ✅ Nivel 3: Izquierda, Negrita, Cursiva
 - ✅ Nivel 4: Sangrado, Negrita

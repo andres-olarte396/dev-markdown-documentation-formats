@@ -22,7 +22,7 @@ Navega a: **http://localhost:8080**
 
 ### 3. Cargar un Documento Markdown
 
-- Opción 1: El documento de ejemplo (`ejemplo.md`) se carga automáticamente
+- Opción 1. El documento de ejemplo (`ejemplo.md`) se carga automáticamente
 - Opción 2: Click en **"📂 Cargar Markdown"** para seleccionar un archivo
 
 ### 4. Exportar a Word
@@ -231,7 +231,7 @@ app.post('/api/export-word', async (req, res) => {
 
 ## 🧪 Pruebas
 
-### Prueba 1: Exportación Básica
+### Prueba 1. Exportación Básica
 
 ```markdown
 ---

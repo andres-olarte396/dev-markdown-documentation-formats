@@ -47,7 +47,7 @@ export default {
   },
   
   headings: {
-    h1: {
+    h1. {
       fontSize: '14pt',
       fontWeight: 'bold',
       textAlign: 'left',

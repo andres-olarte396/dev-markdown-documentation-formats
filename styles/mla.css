@@ -59,7 +59,12 @@ h3 + p {
    ENCABEZADOS APA (5 NIVELES)
    =========================== */
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: "Times New Roman", serif;
   font-size: 12pt;
   line-height: 2;
@@ -68,7 +73,7 @@ h1, h2, h3, h4, h5, h6 {
   text-indent: 0;
 }
 
-/* Nivel 1: Centrado, Negrita */
+/* Nivel 1. Centrado, Negrita */
 h1,
 .apa-level-1 {
   text-align: center;
@@ -229,7 +234,8 @@ blockquote p {
    LISTAS
    =========================== */
 
-ul, ol {
+ul,
+ol {
   margin-left: 1.27cm;
   line-height: 2;
 }
@@ -355,11 +361,16 @@ pre {
     page-break-inside: avoid;
   }
 
-  h1, h2, h3, h4, h5 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
     page-break-after: avoid;
   }
 
-  table, figure {
+  table,
+  figure {
     page-break-inside: avoid;
   }
 

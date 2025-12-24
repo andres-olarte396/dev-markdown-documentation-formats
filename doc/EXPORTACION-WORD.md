@@ -183,7 +183,7 @@ Generar archivo .docx
 
 ## 💡 Ejemplos
 
-### Ejemplo 1: Artículo Académico
+### Ejemplo 1. Artículo Académico
 
 ```powershell
 npm run build:word ejemplos/ejemplo.md
