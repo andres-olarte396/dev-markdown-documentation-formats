@@ -463,35 +463,39 @@ Obtén métricas de tu documento:
 
 ### Tecnologías Utilizadas
 
-| Componente          | Tecnología           | Propósito                                 |
-| ------------------- | -------------------- | ----------------------------------------- |
-| **Runtime**         | Node.js (ES Modules) | Entorno de ejecución                      |
-| **Parsing**         | marked.js            | Conversión Markdown → HTML                |
-| **Metadatos**       | js-yaml              | Procesamiento YAML frontmatter            |
-| **PDF Generation**  | Puppeteer            | Renderizado HTML → PDF                    |
-| **Word Generation** | docx.js              | Generación de documentos .docx            |
-| **Web Server**      | Express.js           | API REST y servidor estático              |
-| **Styling**         | CSS3                 | Estilos académicos y reglas de impresión  |
-| **Validation**      | Custom JS            | Verificación de cumplimiento de normas    |
+| Componente          | Tecnología           | Propósito                                |
+| ------------------- | -------------------- | ---------------------------------------- |
+| **Runtime**         | Node.js (ES Modules) | Entorno de ejecución                     |
+| **Parsing**         | marked.js            | Conversión Markdown → HTML               |
+| **Metadatos**       | js-yaml              | Procesamiento YAML frontmatter           |
+| **PDF Generation**  | Puppeteer            | Renderizado HTML → PDF                   |
+| **Word Generation** | docx.js              | Generación de documentos .docx           |
+| **Web Server**      | Express.js           | API REST y servidor estático             |
+| **Styling**         | CSS3                 | Estilos académicos y reglas de impresión |
+| **Validation**      | Custom JS            | Verificación de cumplimiento de normas   |
 
 ### Módulos Principales
 
 #### 1. Style Manager (`src/style-manager.js`)
+
 - Gestor central de estilos académicos
 - Carga configuraciones dinámicamente
 - Proporciona información de cada estilo
 
 #### 2. Procesadores (`src/*.processor.js`)
+
 - Transforman HTML según reglas específicas
 - Aplican niveles de encabezado
 - Formatean citas y referencias
 - Detectan secciones especiales
 
 #### 3. Generadores
+
 - **build.js**: PDF de alta calidad vía Puppeteer
 - **build-word.js**: Documentos Word editables
 
 #### 4. Servidor (`src/server.js`)
+
 - API REST para exportación
 - Servidor de archivos estáticos
 - Endpoint de salud y estado
@@ -508,21 +512,21 @@ Obtén métricas de tu documento:
 
 ### Documentación del Proyecto
 
-| Documento                    | Descripción                                         |
-| ---------------------------- | --------------------------------------------------- |
-| `README.md`                  | Este archivo - Documentación principal              |
-| `QUICKSTART.md`              | Guía de inicio rápido (3 pasos)                     |
-| `IMPLEMENTATION.md`          | Resumen de implementación y estado                  |
-| `doc/REQUERIMENT.md`         | Especificaciones técnicas completas                 |
-| `doc/ESTILOS-ACADEMICOS.md`  | Guía detallada de los 7 estilos soportados          |
-| `doc/COMANDOS.md`            | Referencia completa de comandos                     |
-| `doc/ESTRATEGIA-TESIS.md`    | Manejo de documentos tipo tesis                     |
-| `doc/EXPORTACION-WORD.md`    | Guía de exportación a Word                          |
-| `doc/PARIDAD-PDF-WORD.md`    | Comparación entre formatos PDF y Word               |
-| `doc/SALTOS-PAGINA.md`       | Sistema de saltos de página inteligentes            |
-| `doc/OPTIMIZACION-PAGINAS.md`| Optimización para evitar páginas en blanco          |
-| `doc/MEJORAS-WORD.md`        | Mejoras implementadas en exportación Word           |
-| `doc/MEJORAS-TESIS.md`       | Mejoras para documentos tipo tesis                  |
+| Documento                     | Descripción                                |
+| ----------------------------- | ------------------------------------------ |
+| `README.md`                   | Este archivo - Documentación principal     |
+| `QUICKSTART.md`               | Guía de inicio rápido (3 pasos)            |
+| `IMPLEMENTATION.md`           | Resumen de implementación y estado         |
+| `doc/REQUERIMENT.md`          | Especificaciones técnicas completas        |
+| `doc/ESTILOS-ACADEMICOS.md`   | Guía detallada de los 7 estilos soportados |
+| `doc/COMANDOS.md`             | Referencia completa de comandos            |
+| `doc/ESTRATEGIA-TESIS.md`     | Manejo de documentos tipo tesis            |
+| `doc/EXPORTACION-WORD.md`     | Guía de exportación a Word                 |
+| `doc/PARIDAD-PDF-WORD.md`     | Comparación entre formatos PDF y Word      |
+| `doc/SALTOS-PAGINA.md`        | Sistema de saltos de página inteligentes   |
+| `doc/OPTIMIZACION-PAGINAS.md` | Optimización para evitar páginas en blanco |
+| `doc/MEJORAS-WORD.md`         | Mejoras implementadas en exportación Word  |
+| `doc/MEJORAS-TESIS.md`        | Mejoras para documentos tipo tesis         |
 
 ### Manuales de Estilos Académicos
 
@@ -580,15 +584,15 @@ MIT License - Ver archivo LICENSE para más detalles
 
 ### Selección de Estilo Académico
 
-| Disciplina                | Estilo Recomendado |
-| ------------------------- | ------------------ |
-| Psicología, Educación     | **APA 7**          |
-| Ingeniería, Tecnología    | **IEEE**           |
-| Medicina, Biomedicina     | **Vancouver**      |
-| Literatura, Artes         | **MLA**            |
-| Historia                  | **Chicago**        |
-| Negocios, Economía        | **Harvard**        |
-| Medicina Clínica          | **AMA**            |
+| Disciplina             | Estilo Recomendado |
+| ---------------------- | ------------------ |
+| Psicología, Educación  | **APA 7**          |
+| Ingeniería, Tecnología | **IEEE**           |
+| Medicina, Biomedicina  | **Vancouver**      |
+| Literatura, Artes      | **MLA**            |
+| Historia               | **Chicago**        |
+| Negocios, Economía     | **Harvard**        |
+| Medicina Clínica       | **AMA**            |
 
 ### Optimización de PDF vs Word
 
